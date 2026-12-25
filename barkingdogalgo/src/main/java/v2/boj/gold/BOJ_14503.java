@@ -7,11 +7,16 @@ import java.util.StringTokenizer;
 
 public class BOJ_14503 {
 
+    static int [] dy = {-1, 0, 1, 0};
+    static int [] dx = {0, 1, 0, -1};
+    static int n;
+    static int m;
+
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         StringTokenizer st = new StringTokenizer(br.readLine());
-        int n = Integer.parseInt(st.nextToken());
-        int m = Integer.parseInt(st.nextToken());
+        n = Integer.parseInt(st.nextToken());
+        m = Integer.parseInt(st.nextToken());
 
         st = new StringTokenizer(br.readLine());
         int r = Integer.parseInt(st.nextToken());
@@ -31,7 +36,48 @@ public class BOJ_14503 {
     }
 
     static int solution(int[][] room, int r, int c, int d) {
-        // TODO: 45분 안에 구현한다. 정답 코드는 PR 뼈대에 넣지 않는다.
-        return 0;
+
+        int result = 0;
+
+        while(true){
+            if(room[r][c] == 0){
+                room[r][c] = 2;
+                result += 1;
+            }
+
+            int cnt = 0;
+            boolean check = false;
+            while(cnt < 4){
+                d = (d + 4 - 1) % 4;
+                int ny = r + dy[d];
+                int nx = c + dx[d];
+
+                if(ny >=0 && ny < n && nx >= 0 && nx < m && room[ny][nx] == 0){
+                    r = ny;
+                    c = nx;
+                    check = true;
+                    break;
+                }
+
+                cnt++;
+            }
+
+            if(!check){
+                int b = (d + 2) % 4;
+
+                int ny = r + dy[b];
+                int nx = c + dx[b];
+
+                if(ny < 0 || nx < 0 || ny >= n || nx >= m || room[ny][nx] == 1){
+                    break;
+                }
+
+                r = ny;
+                c = nx;
+            }
+
+        }
+
+        return result;
     }
 }
