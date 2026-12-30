@@ -3,6 +3,7 @@ package v2.retry.boj.silver;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.util.Arrays;
 import java.util.StringTokenizer;
 
 public class BOJ_11053_20261230 {
@@ -22,7 +23,19 @@ public class BOJ_11053_20261230 {
     }
 
     static int solution(int N, int[] arr) {
-        // TODO: 45분 안에 구현하기
-        return 0;
+        int [] dp = new int[N];
+        dp[0] = 1;
+
+        for(int i=1; i<N; i++){
+            dp[i] = 1;
+            for(int j=0; j<i; j++){
+                if(arr[i] > arr[j]){
+                    dp[i] = Math.max(dp[i], dp[j] + 1);
+                }
+            }
+        }
+
+        Arrays.sort(dp);
+        return dp[dp.length-1];
     }
 }
